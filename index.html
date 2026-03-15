@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantum + Growth Stock Radar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Live portfolio cockpit</p>
+          <h1>Signal dashboard for your high-growth basket</h1>
+          <p class="hero-copy">
+            Track ARKK, quantum names, industrial tech, and Microsoft in one place with
+            live quotes, portfolio diagnostics, and scenario forecasts.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <div class="connection-row">
+            <label class="control-label" for="apiKey">Finnhub API key</label>
+            <input id="apiKey" type="password" placeholder="Paste free API key for live data" />
+          </div>
+          <div class="hero-actions">
+            <button id="saveKeyButton" class="button button-primary">Save key</button>
+            <button id="refreshButton" class="button button-secondary">Refresh now</button>
+          </div>
+          <div class="status-grid">
+            <div>
+              <span class="status-label">Mode</span>
+              <strong id="dataMode">Demo</strong>
+            </div>
+            <div>
+              <span class="status-label">Next refresh</span>
+              <strong id="nextRefresh">Manual</strong>
+            </div>
+            <div>
+              <span class="status-label">Updated</span>
+              <strong id="lastUpdated">Not yet</strong>
+            </div>
+          </div>
+          <p class="mini-note">
+            Live mode uses Finnhub for quotes, profile, news, and daily candles. Forecasts are
+            heuristic scenarios, not investment advice.
+          </p>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="panel panel-summary">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Portfolio snapshot</p>
+              <h2>Overview</h2>
+            </div>
+            <label class="inline-control">
+              Auto refresh
+              <select id="refreshInterval">
+                <option value="0">Off</option>
+                <option value="60">1 min</option>
+                <option value="300" selected>5 min</option>
+                <option value="900">15 min</option>
+              </select>
+            </label>
+          </div>
+          <div id="summaryCards" class="summary-cards"></div>
+        </section>
+
+        <section class="panel panel-holdings">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Editable basket</p>
+              <h2>Holdings</h2>
+            </div>
+            <button id="resetHoldingsButton" class="button button-ghost">Reset shares</button>
+          </div>
+          <div id="holdingsTable" class="holdings-table"></div>
+        </section>
+
+        <section class="panel panel-chart">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Price action</p>
+              <h2 id="chartTitle">Selected holding</h2>
+            </div>
+            <label class="inline-control">
+              Focus
+              <select id="symbolSelect"></select>
+            </label>
+          </div>
+          <div class="chart-meta">
+            <div>
+              <span class="status-label">Current</span>
+              <strong id="chartCurrent">--</strong>
+            </div>
+            <div>
+              <span class="status-label">30d return</span>
+              <strong id="chartReturn">--</strong>
+            </div>
+            <div>
+              <span class="status-label">Volatility</span>
+              <strong id="chartVolatility">--</strong>
+            </div>
+          </div>
+          <svg id="priceChart" viewBox="0 0 720 280" class="chart-svg" aria-label="Price chart"></svg>
+          <div class="chart-legend">
+            <span><i class="legend-line actual"></i>History</span>
+            <span><i class="legend-line forecast"></i>Forecast</span>
+            <span><i class="legend-line band"></i>Scenario range</span>
+          </div>
+        </section>
+
+        <section class="panel panel-insights">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Diagnostics</p>
+              <h2>Insight tools</h2>
+            </div>
+          </div>
+          <div id="insightCards" class="insight-cards"></div>
+        </section>
+
+        <section class="panel panel-forecast">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Scenario engine</p>
+              <h2>Forecast outlook</h2>
+            </div>
+            <label class="inline-control">
+              Horizon
+              <select id="forecastHorizon">
+                <option value="7">7 days</option>
+                <option value="30" selected>30 days</option>
+                <option value="90">90 days</option>
+              </select>
+            </label>
+          </div>
+          <div id="forecastCards" class="forecast-cards"></div>
+        </section>
+
+        <section class="panel panel-news">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Catalysts</p>
+              <h2>Headline monitor</h2>
+            </div>
+          </div>
+          <div id="newsFeed" class="news-feed"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
