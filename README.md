@@ -1,16 +1,15 @@
-# Stock Radar Dashboard
+# Classic Snake
 
-Small static dashboard for the basket shown in your screenshot plus `MSFT`.
+Small static Snake game built as a plain browser app with the repo's existing HTML, CSS, and JavaScript setup.
 
 ## Includes
 
-- Editable holdings list with your symbols preloaded
-- Portfolio summary cards
-- Focus chart with forecast scenarios
-- Diagnostic insight tools
-- Headline monitor
-- Demo mode with generated data
-- Live mode with a Finnhub API key
+- 16 x 16 grid movement
+- Snake growth on food pickup
+- Deterministic food placement logic
+- Score plus persistent best score
+- Game-over state and restart
+- Keyboard controls and on-screen controls
 
 ## Run locally
 
@@ -22,10 +21,18 @@ python3 -m http.server 4173
 
 Then open [http://localhost:4173](http://localhost:4173).
 
-## Live data
+## Navigate
 
-1. Get a free API key from [Finnhub](https://finnhub.io/).
-2. Paste it into the dashboard.
-3. Click `Save key`.
+Open the root page at `/`.
 
-Without a key, the app stays usable in demo mode.
+## Manual checklist
+
+- Start moving with arrow keys and `W A S D`.
+- Confirm the snake grows and score increases after eating food.
+- Confirm `Space` pauses and resumes play.
+- Confirm `Restart` or `R` resets the board after a crash.
+- Confirm wall hits and self-collisions trigger game-over.
+
+## Tests
+
+There is no existing test runner in this repo, and `node` is not available in the current environment, so I kept the game rules isolated in [`snake-game.js`](/Users/tovik/Documents/Playground/snake-game.js) for easy future test coverage without adding dependencies.
